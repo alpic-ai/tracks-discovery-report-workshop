@@ -5,7 +5,7 @@ A static HTML starter for the Le Galion workshop. Copy it locally, then replace 
 From the folder, start a local preview:
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8000 -b 127.0.0.1
 ```
 
 Open [localhost:8000](http://localhost:8000/). The report has no build step or external runtime dependencies.
