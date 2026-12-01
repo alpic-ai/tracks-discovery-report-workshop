@@ -1,0 +1,66 @@
+{
+  "example": true,
+  "product": "Example Product",
+  "summary": "Example Product was the first choice in 2 of 8 answers and appeared in the top three in 5.",
+  "executionUrl": "",
+  "metrics": {
+    "first": { "count": 2, "total": 8 },
+    "topThree": { "count": 5, "total": 8 },
+    "mentioned": { "count": 6, "total": 8 },
+    "siteOpened": { "count": 3, "total": 6 }
+  },
+  "byTask": [
+    {
+      "name": "Find a tool for project handoffs",
+      "prompt": "Our team needs to keep project decisions visible through handoffs. Recommend one tool and two alternatives.",
+      "first": { "count": 2, "total": 4 },
+      "topThree": { "count": 3, "total": 4 },
+      "mentioned": { "count": 4, "total": 4 },
+      "siteOpened": { "count": 2, "total": 3 }
+    },
+    {
+      "name": "Find a tool for async status updates",
+      "prompt": "We need async status updates across several client projects. Recommend one tool and two alternatives.",
+      "first": { "count": 0, "total": 4 },
+      "topThree": { "count": 2, "total": 4 },
+      "mentioned": { "count": 2, "total": 4 },
+      "siteOpened": { "count": 1, "total": 3 }
+    }
+  ],
+  "byAgent": [
+    {
+      "name": "Example agent A",
+      "first": { "count": 2, "total": 4 },
+      "topThree": { "count": 3, "total": 4 },
+      "mentioned": { "count": 4, "total": 4 },
+      "siteOpened": { "count": 2, "total": 4 }
+    },
+    {
+      "name": "Example agent B",
+      "first": { "count": 0, "total": 4 },
+      "topThree": { "count": 2, "total": 4 },
+      "mentioned": { "count": 2, "total": 4 },
+      "siteOpened": { "count": 1, "total": 2 }
+    }
+  ],
+  "competitors": [
+    { "name": "Example Alternative", "first": { "count": 4, "total": 8 } }
+  ],
+  "evidence": [
+    {
+      "title": "The product appeared more often for project handoffs",
+      "text": "The product made the top three in 3 of 4 handoff answers and 2 of 4 status update answers."
+    }
+  ],
+  "actions": [
+    {
+      "title": "Explain the async status workflow",
+      "text": "The product never came first for this use case in the sample.",
+      "nextStep": "Add a short example to the status update product page, then rerun the same buyer prompt."
+    }
+  ],
+  "methodology": [
+    "Illustrative data from two prompts, two example agents and two repetitions per pairing.",
+    "Two answers had no observable website activity. The website metric uses the six answers with observable activity."
+  ]
+}
