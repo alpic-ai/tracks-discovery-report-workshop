@@ -1,66 +1,486 @@
 {
   "example": true,
-  "product": "Example Product",
-  "summary": "Example Product was the first choice in 2 of 8 answers and appeared in the top three in 5.",
-  "executionUrl": "",
-  "metrics": {
-    "first": { "count": 2, "total": 8 },
-    "topThree": { "count": 5, "total": 8 },
-    "mentioned": { "count": 6, "total": 8 },
-    "siteOpened": { "count": 3, "total": 6 }
+  "title": "Tracks discovery report",
+  "date": "Workshop sample",
+  "prospect": {
+    "key": "example",
+    "name": "Example Product"
   },
-  "byTask": [
+  "headline": "Do AI agents find & recommend Example Product?",
+  "intro": "We asked three example agents what they would recommend for three buyer jobs. This fictional dataset shows what a Tracks discovery report looks like.",
+  "summary": [
     {
-      "name": "Find a tool for project handoffs",
-      "prompt": "Our team needs to keep project decisions visible through handoffs. Recommend one tool and two alternatives.",
-      "first": { "count": 2, "total": 4 },
-      "topThree": { "count": 3, "total": 4 },
-      "mentioned": { "count": 4, "total": 4 },
-      "siteOpened": { "count": 2, "total": 3 }
+      "value": "33%",
+      "caption": "Recommended",
+      "title": "Handoffs are the clearest win",
+      "text": "Example Product came first in 6 of 18 answers and made the top three in 13. It was the first choice in 4 of 6 answers about handoffs.",
+      "href": "#results"
     },
     {
-      "name": "Find a tool for async status updates",
-      "prompt": "We need async status updates across several client projects. Recommend one tool and two alternatives.",
-      "first": { "count": 0, "total": 4 },
-      "topThree": { "count": 2, "total": 4 },
-      "mentioned": { "count": 2, "total": 4 },
-      "siteOpened": { "count": 1, "total": 3 }
+      "value": "7 of 18",
+      "caption": "Found through search",
+      "title": "Search sometimes brings agents to the product",
+      "text": "The product first appeared in search evidence in 7 answers. In 6 others, agents named it before finding a source.",
+      "href": "#found"
+    },
+    {
+      "value": "1 of 6",
+      "caption": "Status update wins",
+      "title": "Status updates are a weaker use case",
+      "text": "Relay Example won 4 of the six status update answers. The report uses the recorded answers to explain where that alternative has an advantage.",
+      "href": "#actions"
     }
   ],
-  "byAgent": [
+  "agents": [
     {
+      "id": "agent-a",
       "name": "Example agent A",
-      "first": { "count": 2, "total": 4 },
-      "topThree": { "count": 3, "total": 4 },
-      "mentioned": { "count": 4, "total": 4 },
-      "siteOpened": { "count": 2, "total": 4 }
+      "short": "Agent A"
     },
     {
+      "id": "agent-b",
       "name": "Example agent B",
-      "first": { "count": 0, "total": 4 },
-      "topThree": { "count": 2, "total": 4 },
-      "mentioned": { "count": 2, "total": 4 },
-      "siteOpened": { "count": 1, "total": 2 }
-    }
-  ],
-  "competitors": [
-    { "name": "Example Alternative", "first": { "count": 4, "total": 8 } }
-  ],
-  "evidence": [
+      "short": "Agent B"
+    },
     {
-      "title": "The product appeared more often for project handoffs",
-      "text": "The product made the top three in 3 of 4 handoff answers and 2 of 4 status update answers."
+      "id": "agent-c",
+      "name": "Example agent C",
+      "short": "Agent C"
     }
   ],
-  "actions": [
+  "usecases": [
     {
-      "title": "Explain the async status workflow",
-      "text": "The product never came first for this use case in the sample.",
-      "nextStep": "Add a short example to the status update product page, then rerun the same buyer prompt."
+      "id": "handoffs",
+      "name": "Keep project handoffs organized",
+      "prompt": "Our team needs to keep project decisions visible through handoffs. Recommend one tool and two alternatives."
+    },
+    {
+      "id": "updates",
+      "name": "Collect status updates across teams",
+      "prompt": "We need async status updates across several client projects. Recommend one tool and two alternatives."
+    },
+    {
+      "id": "briefings",
+      "name": "Prepare weekly client briefings",
+      "prompt": "We need to turn notes from multiple projects into a weekly update for clients. Recommend one tool and two alternatives."
     }
   ],
-  "methodology": [
-    "Illustrative data from two prompts, two example agents and two repetitions per pairing.",
-    "Two answers had no observable website activity. The website metric uses the six answers with observable activity."
+  "products": {
+    "relay": {
+      "name": "Relay Example"
+    },
+    "signal": {
+      "name": "Signal Example"
+    }
+  },
+  "runs": [
+    {
+      "uc": "handoffs",
+      "agent": "agent-a",
+      "rep": 1,
+      "primary": "example",
+      "top3": [
+        "example",
+        "relay"
+      ],
+      "cited": true,
+      "surfaced": "found",
+      "siteOpened": true
+    },
+    {
+      "uc": "handoffs",
+      "agent": "agent-a",
+      "rep": 2,
+      "primary": "example",
+      "top3": [
+        "example",
+        "relay"
+      ],
+      "cited": true,
+      "surfaced": "memory",
+      "siteOpened": true
+    },
+    {
+      "uc": "handoffs",
+      "agent": "agent-b",
+      "rep": 1,
+      "primary": "relay",
+      "top3": [
+        "relay",
+        "example"
+      ],
+      "cited": true,
+      "surfaced": "memory",
+      "siteOpened": true
+    },
+    {
+      "uc": "handoffs",
+      "agent": "agent-b",
+      "rep": 2,
+      "primary": "example",
+      "top3": [
+        "example",
+        "relay"
+      ],
+      "cited": true,
+      "surfaced": "found",
+      "siteOpened": true
+    },
+    {
+      "uc": "handoffs",
+      "agent": "agent-c",
+      "rep": 1,
+      "primary": "relay",
+      "top3": [
+        "relay",
+        "example"
+      ],
+      "cited": true,
+      "surfaced": "found",
+      "siteOpened": false
+    },
+    {
+      "uc": "handoffs",
+      "agent": "agent-c",
+      "rep": 2,
+      "primary": "example",
+      "top3": [
+        "example",
+        "signal"
+      ],
+      "cited": true,
+      "surfaced": "found",
+      "siteOpened": true
+    },
+    {
+      "uc": "updates",
+      "agent": "agent-a",
+      "rep": 1,
+      "primary": "relay",
+      "top3": [
+        "relay",
+        "example"
+      ],
+      "cited": true,
+      "surfaced": "found",
+      "siteOpened": true
+    },
+    {
+      "uc": "updates",
+      "agent": "agent-a",
+      "rep": 2,
+      "primary": "signal",
+      "top3": [
+        "signal",
+        "relay"
+      ],
+      "cited": false,
+      "surfaced": "never",
+      "siteOpened": false
+    },
+    {
+      "uc": "updates",
+      "agent": "agent-b",
+      "rep": 1,
+      "primary": "relay",
+      "top3": [
+        "relay",
+        "signal"
+      ],
+      "cited": true,
+      "surfaced": "memory",
+      "siteOpened": false
+    },
+    {
+      "uc": "updates",
+      "agent": "agent-b",
+      "rep": 2,
+      "primary": "relay",
+      "top3": [
+        "relay",
+        "example"
+      ],
+      "cited": true,
+      "surfaced": "memory",
+      "siteOpened": true
+    },
+    {
+      "uc": "updates",
+      "agent": "agent-c",
+      "rep": 1,
+      "primary": "example",
+      "top3": [
+        "example",
+        "signal"
+      ],
+      "cited": true,
+      "surfaced": "memory",
+      "siteOpened": true
+    },
+    {
+      "uc": "updates",
+      "agent": "agent-c",
+      "rep": 2,
+      "primary": "relay",
+      "top3": [
+        "relay",
+        "signal"
+      ],
+      "cited": false,
+      "surfaced": "unknown"
+    },
+    {
+      "uc": "briefings",
+      "agent": "agent-a",
+      "rep": 1,
+      "primary": "relay",
+      "top3": [
+        "relay",
+        "example"
+      ],
+      "cited": true,
+      "surfaced": "found",
+      "siteOpened": true
+    },
+    {
+      "uc": "briefings",
+      "agent": "agent-a",
+      "rep": 2,
+      "primary": null,
+      "top3": [],
+      "cited": false,
+      "surfaced": "unknown"
+    },
+    {
+      "uc": "briefings",
+      "agent": "agent-b",
+      "rep": 1,
+      "primary": "signal",
+      "top3": [
+        "signal",
+        "example"
+      ],
+      "cited": true,
+      "surfaced": "found",
+      "siteOpened": true
+    },
+    {
+      "uc": "briefings",
+      "agent": "agent-b",
+      "rep": 2,
+      "primary": "example",
+      "top3": [
+        "example",
+        "relay"
+      ],
+      "cited": true,
+      "surfaced": "memory",
+      "siteOpened": false
+    },
+    {
+      "uc": "briefings",
+      "agent": "agent-c",
+      "rep": 1,
+      "primary": "signal",
+      "top3": [
+        "signal",
+        "relay"
+      ],
+      "cited": false,
+      "surfaced": "never",
+      "siteOpened": false
+    },
+    {
+      "uc": "briefings",
+      "agent": "agent-c",
+      "rep": 2,
+      "primary": "relay",
+      "top3": [
+        "relay",
+        "example"
+      ],
+      "cited": true,
+      "surfaced": "unknown"
+    }
+  ],
+  "sections": [
+    {
+      "id": "discovery",
+      "title": "Do agents find & recommend Example Product?",
+      "nav": "Discovery",
+      "eyebrow": "Discovery",
+      "intro": "Each agent answered each buyer prompt twice.",
+      "blocks": [
+        {
+          "type": "prompts",
+          "title": "What we asked"
+        },
+        {
+          "type": "kpis",
+          "title": "Headline numbers"
+        },
+        {
+          "type": "results",
+          "id": "results",
+          "title": "Results",
+          "intro": "Each tile represents one answer. Hover a tile to see the primary recommendation and alternatives."
+        },
+        {
+          "type": "usecaseBars",
+          "id": "shortlist",
+          "metric": "top3",
+          "title": "Where the product makes the shortlist"
+        },
+        {
+          "type": "funnel",
+          "id": "found",
+          "title": "How agents find the product",
+          "stats": false,
+          "intro": "This chart uses answers with observable discovery paths.",
+          "after": "The chart includes 15 answers. The other answers stay in the recommendation totals."
+        },
+        {
+          "type": "strip",
+          "title": "How each agent gets there"
+        },
+        {
+          "type": "reasons",
+          "title": "When the product makes the shortlist and loses",
+          "items": [
+            {
+              "count": 7,
+              "reason": "Another product fit the job more closely",
+              "lostTo": [
+                "relay",
+                "signal"
+              ],
+              "quotes": [
+                {
+                  "agent": "agent-b",
+                  "text": "The alternative already has a workflow for recurring status updates."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "pages",
+          "title": "Pages agents used",
+          "items": [
+            {
+              "domain": "example.com",
+              "url": "https://example.com/",
+              "title": "Sample comparison page",
+              "summary": "Illustrative entry for a comparison page that leads to the main alternative.",
+              "type": "comparison",
+              "runs": 3,
+              "pick": {
+                "product": "relay",
+                "n": 2,
+                "of": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "keywords",
+          "title": "What agents search for",
+          "words": {
+            "all": [
+              [
+                "project",
+                8
+              ],
+              [
+                "status",
+                5
+              ],
+              [
+                "handoff",
+                5
+              ],
+              [
+                "weekly",
+                4
+              ],
+              [
+                "client",
+                3
+              ],
+              [
+                "brief",
+                2
+              ],
+              [
+                "report",
+                2
+              ]
+            ],
+            "handoffs": [
+              [
+                "handoff",
+                5
+              ],
+              [
+                "project",
+                4
+              ],
+              [
+                "decision",
+                2
+              ]
+            ]
+          },
+          "phrases": {
+            "all": [
+              [
+                "project handoff",
+                4
+              ],
+              [
+                "status update",
+                3
+              ]
+            ]
+          },
+          "searches": {
+            "all": 13,
+            "handoffs": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "title": "What to do",
+      "eyebrow": "Recommendations",
+      "blocks": [
+        {
+          "type": "actions",
+          "items": [
+            {
+              "title": "Show the recurring status update workflow",
+              "why": "Example Product was the top pick for 1 of 6 status update answers and 1 of 6 client briefing answers.",
+              "how": "Add a worked example to the product page and rerun the same buyer prompt to measure the change."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "methodology",
+      "title": "How the experiment was measured",
+      "nav": "Methodology",
+      "blocks": [
+        {
+          "type": "text",
+          "bullets": [
+            "The sample includes 18 fictional completed answers. The one answer without a primary recommendation is included in the denominator.",
+            "Website evidence was available for 15 answers. The official site was opened in 10 of them.",
+            "The example pages, search phrases, and quotes illustrate how the report presents evidence."
+          ]
+        }
+      ]
+    }
   ]
 }
